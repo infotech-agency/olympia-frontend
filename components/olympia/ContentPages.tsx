@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { business } from "../../lib/business";
 import { useSearchParams } from "next/navigation";
