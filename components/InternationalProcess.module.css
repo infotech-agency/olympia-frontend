@@ -1,0 +1,136 @@
+.section {
+  color: #10233f;
+  background: linear-gradient(135deg, #edf5ff, #fff 60%, #fff1e2);
+}
+
+.header {
+  max-width: 740px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.header p,
+.copy p {
+  color: #425674;
+  line-height: 1.6;
+}
+
+.timeline {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/world-map.png') center / contain no-repeat;
+  opacity: 0.13;
+  content: '';
+}
+
+.timeline::after {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  inset-inline: 10%;
+  border-top: 2px dashed #769edc;
+  content: '';
+}
+
+.step {
+  display: grid;
+  grid-template-rows: minmax(140px, 1fr) 76px minmax(140px, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+.icon {
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2466e8, #153f91);
+  color: #fff;
+  box-shadow: 0 0 0 1px #b8cef2, 0 8px 22px #143f912b;
+}
+
+.step:nth-child(even) .icon {
+  background: linear-gradient(145deg, #ffc687, #ff924b);
+  color: #10233f;
+}
+
+.copy {
+  grid-row: 3;
+  padding: 16px 4px 0;
+}
+
+.step:nth-child(even) .copy {
+  grid-row: 1;
+  align-self: end;
+  padding: 0 4px 16px;
+}
+
+.copy h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.copy p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .timeline::after {
+    top: 28px;
+    bottom: 28px;
+    inset-inline: 27px auto;
+    border-top: 0;
+    border-left: 2px dashed #769edc;
+  }
+
+  .step {
+    grid-template: auto / 56px minmax(0, 1fr);
+    gap: 14px;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .icon {
+    grid-area: 1 / 1;
+    width: 56px;
+    height: 56px;
+    border-width: 3px;
+  }
+
+  .step .copy,
+  .step:nth-child(even) .copy {
+    grid-area: 1 / 2;
+    align-self: center;
+    padding: 0;
+  }
+}
