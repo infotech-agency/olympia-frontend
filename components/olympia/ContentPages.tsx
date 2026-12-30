@@ -1213,7 +1213,9 @@ export function HomeLocation() {
 export function HomeCall() {
   const contact = useContact();
   return (
-    <a className="hero-call" href={contact.call}>
+    <a style={{
+      color:"white"
+    }} className="hero-call" href={contact.call}>
       Call {contact.phone}
     </a>
   );

@@ -2014,3 +2014,13 @@ body {
   min-height: 90px; /* logo se thodi badi */
   gap: 16px;
 }
+
+/* Services dropdown: hamesha white box, dark text */
+header.header .desktop-nav details > :not(summary) {
+  background-color: #fff !important;
+}
+
+header.header .desktop-nav details > :not(summary),
+header.header .desktop-nav details > :not(summary) * {
+  color: #0b1f33 !important;
+}
